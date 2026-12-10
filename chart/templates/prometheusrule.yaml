@@ -20,7 +20,7 @@ spec:
         - alert: WellspringDown
           expr: up{ {{- $target -}} } == 0 or absent(up{ {{- $target -}} })
           for: 5m
-          labels: {severity: critical}
+          labels: {severity: warning}
           annotations:
             summary: The faucet's metrics endpoint has been unreachable for 5 minutes.
             runbook_url: {{ .Values.prometheusRule.runbookURL }}#wellspringdown
@@ -41,7 +41,7 @@ spec:
         - alert: WellspringSenderStuck
           expr: wellspring_oldest_unsettled_claim_seconds{ {{- $target -}} } > 600
           for: 5m
-          labels: {severity: critical}
+          labels: {severity: warning}
           annotations:
             summary: A claim has waited more than 10 minutes to be sent or confirmed.
             runbook_url: {{ .Values.prometheusRule.runbookURL }}#wellspringsenderstuck
